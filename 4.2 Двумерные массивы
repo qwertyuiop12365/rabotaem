@@ -1,0 +1,46 @@
+//13 вариант высокий уровень
+
+try
+{
+    Random rnd = new Random();
+    Console.Write("Введите количество строк:");
+    int n = int.Parse(Console.ReadLine()!);
+    int m = n;
+    int[,] mas = new int[n, m];
+    for (int i = 0; i < mas.GetLength(0); i++)
+    {
+        for (int j = 0; j < mas.GetLength(1); j++)
+        {
+            mas[i, j] = rnd.Next(1, 10);
+            Console.Write($"{mas[i, j]} ");
+        }
+        Console.WriteLine();
+    }
+    Console.WriteLine();
+    for (int i = 0; i < mas.GetLength(0) - 1; i++)
+    {
+        for (int j = 0; j < mas.GetLength(1) - 1 - i; j++)
+
+        {
+            int temp = mas[i, j];
+            mas[i, j] = mas[n - 1 - j, n - 1 - i];
+            mas[n - 1 - j, n - 1 - i] = temp;
+        }
+        Console.WriteLine();
+    }
+    Console.WriteLine();
+    for (int i = 0; i < mas.GetLength(0); i++)
+    {
+        for (int j = 0; j < mas.GetLength(1); j++)
+
+        {
+            Console.Write($"{mas[i, j]} ");
+        }
+        Console.WriteLine();
+    }
+    Console.WriteLine();
+}
+catch (Exception e)
+{
+    Console.WriteLine(e.Message);
+}
