@@ -1,0 +1,12 @@
+D:\Новая папка (2)\meow\liblib\bin\Debug\net10.0\liblib.deps.json
+D:\Новая папка (2)\meow\liblib\bin\Debug\net10.0\liblib.dll
+D:\Новая папка (2)\meow\liblib\bin\Debug\net10.0\liblib.pdb
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\liblib.GeneratedMSBuildEditorConfig.editorconfig
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\liblib.AssemblyInfoInputs.cache
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\liblib.AssemblyInfo.cs
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\liblib.csproj.CoreCompileInputs.cache
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\liblib.dll
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\refint\liblib.dll
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\liblib.pdb
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\ref\liblib.dll
+D:\Новая папка (2)\meow\liblib\obj\Debug\net10.0\liblib.csproj.Up2Date
