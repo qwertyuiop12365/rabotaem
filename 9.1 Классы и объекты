@@ -1,0 +1,48 @@
+﻿//вариант 17 базовый уровень
+Console.Write("Введите x:");
+double x = double.Parse(Console.ReadLine()!);
+Console.Write("Введите y:");
+double y = double.Parse(Console.ReadLine()!);
+Kyb kyb = new Kyb(x, y);
+kyb.Print();
+class Kyb
+{
+    private double x;
+    public double X
+    {
+        private get
+        {
+            return x;
+        }
+        set
+        {
+            x = value;
+        }
+    }
+    private double y;
+    public double Y
+    {
+        private get
+        {
+            return y;
+        }
+        set
+        {
+            y = value;
+        }
+    }
+    public Kyb(double _x, double _y)
+    {
+        X = _x;
+        Y = _y;
+    }
+    private double K()
+    {
+        if (X > Y) return X * X * X;
+        else return Y * Y * Y;
+    }
+    public void Print()
+    {
+        Console.WriteLine($"куб большего из чисел: {K()}");
+    }
+}
