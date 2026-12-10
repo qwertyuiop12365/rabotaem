@@ -1,0 +1,49 @@
+//вар 17 ср урвоень
+Tovar[] tovars = new Tovar[4];
+for (int i = 0; i < tovars.Length; i++)
+{
+    Console.Write("Введите дату: ");
+    tovars[i].date = DateOnly.Parse(Console.ReadLine()!);
+    Console.Write("Введите название фирмы поставщика: ");
+    tovars[i].name = Console.ReadLine()!;
+    Console.Write("Введите ФИО директора поставщика: ");
+    tovars[i].FIO = Console.ReadLine()!;
+    Console.Write("Введите время поставки: ");
+    tovars[i].time = TimeOnly.Parse(Console.ReadLine()!);
+    Console.Write("Введите вес груза(кг): ");
+    tovars[i].weight = int.Parse(Console.ReadLine()!);
+}
+for (int i = 0; i < tovars.Length; i++)
+{
+
+    TimeOnly resilt = tovars[i].endtime();
+    Console.WriteLine($"Поставщик {tovars[i].name}. разгрузка завершится в {resilt}");
+
+}
+DateOnly zavtra = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
+TimeOnly vremyua = TimeOnly.Parse("12:00");
+
+for (int i = 0; i < tovars.Length; i++)
+{
+    if (tovars[i].date == zavtra && tovars[i].time < vremyua)
+    {
+        tovars[i].Print();
+    }
+}
+struct Tovar
+{
+    public DateOnly date;
+    public string name;
+    public string FIO;
+    public TimeOnly time;
+    public int weight;
+    public void Print()
+    {
+        Console.WriteLine($"Лата: {date}, Фирма поставщика: {name}, ФИО директора: {FIO}, Время поставки: {time}, вес груза: {weight}");
+    }
+    public TimeOnly endtime()
+    {
+        int minutes = (weight / 100) * 20;
+        return time.Add(TimeSpan.FromMinutes(minutes));
+    }
+}
