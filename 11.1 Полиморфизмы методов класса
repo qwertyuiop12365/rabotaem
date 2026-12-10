@@ -1,0 +1,81 @@
+//17
+
+Console.Write("Введите Название заведения: ");
+string name = Console.ReadLine()!;
+Console.Write("Введите Кол-во поступивших студентов на 1-ый курс: ");
+int s = int.Parse(Console.ReadLine()!);
+Console.Write("Введите кол-во выпускников: ");
+int endVYZ = int.Parse(Console.ReadLine()!);
+VYZ vYZ = new VYZ (name, s, endVYZ);
+Console.WriteLine(vYZ);
+
+Console.Write("Введите Название заведения: ");
+name = Console.ReadLine()!;
+Console.Write("Введите Кол-во поступивших студентов на 1-ый курс: ");
+s = int.Parse(Console.ReadLine()!);
+Console.Write("Введите кол-во выпускников: ");
+endVYZ = int.Parse(Console.ReadLine()!);
+Console.Write("Введите процент выпускников, рвботающих по специальности: ");
+int rabota = int.Parse(Console.ReadLine()!);
+Work work = new Work(name, s, endVYZ, rabota);
+Console.WriteLine(work);
+
+class VYZ
+{
+    public string? Name { get; set; }
+    private int student;
+    public int Student
+    {
+        get { return student; }
+        set { student = value; }
+    }
+
+    private int endVYZ;
+    public int EndVYZ
+    {
+        get { return endVYZ; }
+        set { endVYZ = value; }
+    }
+    public VYZ(string? name, int _student, int _endVYZ)
+    {
+        Name = name;
+        Student = _student;
+        EndVYZ = _endVYZ;
+    }
+    protected virtual double Q()
+    {
+        return EndVYZ / Student;
+    }
+    public override string? ToString()
+    {
+        return $"Название заведения: {Name}, Кол-во поступивших студентов на 1-ый курс: {Student} кол-во выпускников: {EndVYZ}   Q = {Q():F2}";
+    }
+}
+
+class Work : VYZ
+{
+    private int rabota;
+    public int Rabota
+    {
+        get
+        {
+            return rabota;
+        }
+        set
+        {
+           if (value >= 0) rabota = value;
+        }
+    }
+    public Work(string? name, int _student, int _endVYZ, int _rabota) : base(name, _student, _endVYZ)
+    {
+        Rabota = _rabota;
+    }
+    public override string? ToString()
+    {
+        return $"Название заведения: {Name}, Кол-во поступивших студентов на 1-ый курс: {Student} кол-во выпускников: {EndVYZ}   Q = {Q():F2}";
+    }
+    protected override double Q()
+    {
+        return Rabota * base.Q();
+    }
+}
